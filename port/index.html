@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAC TECH | Home</title>
+  <!-- Google font for a modern look -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <style>
+    /* === Reset & base styles === */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background-color: #faf9f6;
+      color: #2c2c2c;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark {
+      background-color: #1a1a1a;
+      color: #ddd;
+    }
+
+    a {
+      color: #2a5db0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover,
+    a:focus {
+      color: #173d75;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Navigation */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.5rem;
+      border-bottom: 2px solid #ddd;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+
+    body.dark .nav-container {
+      background: #222;
+      border-color: #444;
+    }
+
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #2a5db0;
+      user-select: none;
+      cursor: default;
+    }
+
+    body.dark .logo {
+      color: #7aa8db;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: #2a5db0;
+      color: white;
+      outline: none;
+      text-decoration: none;
+    }
+
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Dark mode toggle button */
+    #dark-toggle {
+      border: 2px solid #2a5db0;
+      background: none;
+      color: #2a5db0;
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #dark-toggle:hover,
+    #dark-toggle:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+    }
+    body.dark #dark-toggle {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark #dark-toggle:hover,
+    body.dark #dark-toggle:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Main container */
+    main {
+      max-width: 900px;
+      margin: 3rem auto 3rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      user-select: none;
+    }
+
+    /* Hero Section */
+    .hero {
+      min-height: 70vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: linear-gradient(135deg, #dae8fc 0%, #b3c7f9 100%);
+      border-radius: 12px;
+      margin-bottom: 3rem;
+      padding: 3rem 1.5rem;
+      box-shadow: 0 10px 20px rgba(42, 93, 176, 0.25);
+      flex-direction: column;
+    }
+
+    body.dark .hero {
+      background: linear-gradient(135deg, #1f2937 0%, #3b4a71 100%);
+      box-shadow: 0 10px 20px rgba(122, 168, 219, 0.4);
+    }
+
+    .hero-content h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      font-weight: 700;
+      color: #1a237e;
+    }
+
+    body.dark .hero-content h1 {
+      color: #d3d9ff;
+    }
+
+    /* Profile container */
+    .profile-container {
+      margin: 1.2rem 0 2.5rem 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      perspective: 900px;
+    }
+
+    /* Profile picture styling */
+    .profile-pic {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 5px solid #2a5db0;
+      box-shadow: 0 10px 20px rgba(42, 93, 176, 0.35);
+      transition: transform 0.5s ease, box-shadow 0.4s ease;
+      will-change: transform;
+      background-color: white;
+      object-fit: cover;
+      cursor: pointer;
+    }
+
+    /* Hover effect */
+    .profile-pic:hover,
+    .profile-pic:focus {
+      transform: scale(1.1) rotate(3deg);
+      box-shadow: 0 18px 35px rgba(42, 93, 176, 0.6);
+      outline: none;
+    }
+
+    .profile-name {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 1.8rem;
+      color: #2a5db0;
+      margin-top: 1.1rem;
+      text-shadow: 1px 1px 2px rgba(42, 93, 176, 0.4);
+      user-select: text;
+      letter-spacing: 0.06em;
+      cursor: default;
+    }
+
+    body.dark .profile-pic {
+      border-color: #7aa8db;
+      box-shadow: 0 10px 20px rgba(122, 168, 219, 0.6);
+    }
+
+    body.dark .profile-pic:hover,
+    body.dark .profile-pic:focus {
+      box-shadow: 0 18px 35px rgba(122, 168, 219, 0.8);
+    }
+
+    body.dark .profile-name {
+      color: #7aa8db;
+      text-shadow: 1px 1px 3px rgba(122, 168, 219, 0.6);
+    }
+
+    .hero-content p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      color: #303f9f;
+      font-weight: 500;
+      max-width: 450px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    body.dark .hero-content p {
+      color: #c5cee6;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background-color: #2a5db0;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      box-shadow: 0 6px 12px rgba(42, 93, 176, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #1b3e7a;
+      box-shadow: 0 8px 16px rgba(27, 62, 122, 0.6);
+      outline: none;
+    }
+
+    body.dark .btn-primary {
+      background-color: #7aa8db;
+      box-shadow: 0 6px 12px rgba(122, 168, 219, 0.6);
+    }
+    body.dark .btn-primary:hover,
+    body.dark .btn-primary:focus {
+      background-color: #4f76b6;
+      box-shadow: 0 8px 16px rgba(79, 118, 182, 0.9);
+    }
+
+    /* Features Section */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin-bottom: 4rem;
+      user-select: none;
+    }
+
+    .feature-card {
+      background: #fff;
+      padding: 2rem 1.5rem;
+      border-radius: 14px;
+      box-shadow: 0 4px 12px rgba(42, 93, 176, 0.15);
+      text-align: center;
+      transition: box-shadow 0.3s ease;
+      user-select: none;
+    }
+
+    body.dark .feature-card {
+      background: #222;
+      box-shadow: 0 4px 12px rgba(122, 168, 219, 0.3);
+    }
+
+    .feature-card:hover,
+    .feature-card:focus {
+      box-shadow: 0 10px 24px rgba(42, 93, 176, 0.35);
+      outline: none;
+    }
+
+    .feature-card h2 {
+      font-family: 'Georgia', serif;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      font-size: 1.7rem;
+      color: #1a237e;
+    }
+
+    body.dark .feature-card h2 {
+      color: #d3d9ff;
+    }
+
+    .feature-card p {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #444;
+      margin: 0;
+    }
+
+    body.dark .feature-card p {
+      color: #c5cee6;
+    }
+
+    /* About Me */
+    .about-me {
+      margin-bottom: 4rem;
+      user-select: none;
+    }
+
+    .about-me h2 {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a237e;
+      margin-bottom: 1rem;
+    }
+
+    body.dark .about-me h2 {
+      color: #d3d9ff;
+    }
+
+    .about-me p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      max-width: 700px;
+      color: #303f9f;
+      line-height: 1.5;
+    }
+
+    body.dark .about-me p {
+      color: #c5cee6;
+    }
+
+    /* Contact CTA */
+    .contact-cta {
+      text-align: center;
+      margin-bottom: 4rem;
+      user-select: none;
+    }
+
+    .contact-cta h2 {
+      font-family: 'Georgia', serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #1a237e;
+      margin-bottom: 0.7rem;
+    }
+
+    body.dark .contact-cta h2 {
+      color: #d3d9ff;
+    }
+
+    .contact-cta p {
+      font-size: 1.1rem;
+      font-weight: 500;
+      margin-bottom: 1.5rem;
+      color: #303f9f;
+    }
+
+    body.dark .contact-cta p {
+      color: #c5cee6;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem;
+      font-size: 0.9rem;
+      color: #555;
+      user-select: none;
+    }
+
+    body.dark footer {
+      color: #bbb;
+    }
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .hero-content h1 {
+        font-size: 2.2rem;
+      }
+
+      .btn-primary {
+        padding: 0.7rem 1.5rem;
+        font-size: 1rem;
+      }
+      
+      .nav-links {
+        gap: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-container" role="navigation" aria-label="Primary navigation">
+      <div class="logo">MAC TECH</div>
+      <ul class="nav-links">
+        <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="article.html">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-content">
+        <h1>Welcome to MAC TECH</h1>
+        <div class="profile-container">
+          <img
+            src="./orca-image-1332849900.jpeg"
+            alt="SOH MAC-ROLLINS CHICK Profile Picture"
+            class="profile-pic"
+          />
+          <h2 class="profile-name">SOH MAC-ROLLINS CHICK</h2>
+        </div>
+        <p>Crafting modern web experiences with elegance and precision.</p>
+        <a href="project.html" class="btn-primary">Explore My Work</a>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Features">
+      <article class="feature-card" tabindex="0">
+        <h2>Professional Quality</h2>
+        <p>Clean code, pixel-perfect designs, and top performance every time.</p>
+      </article>
+      <article class="feature-card" tabindex="0">
+        <h2>Cutting-Edge Tech</h2>
+        <p>Modern tools and frameworks to build future-proof web apps.</p>
+      </article>
+      <article class="feature-card" tabindex="0">
+        <h2>Customer Focused</h2>
+        <p>Your vision, brought to life with a smooth and intuitive experience.</p>
+      </article>
+    </section>
+
+    <section class="about-me" aria-label="About Me">
+      <h2>About Me</h2>
+      <p>
+        I'm a passionate software engineer with experience in building clean and performant
+        web applications. I specialize in modern JavaScript, React, and user experience design.
+        Let's build something great together!
+      </p>
+    </section>
+
+    <section class="contact-cta" aria-label="Contact Call to Action">
+      <h2>Get In Touch</h2>
+      <p>Interested in working together? Reach out via the Contact page.</p>
+      <a href="contact.html" class="btn-primary">Contact Me</a>
+    </section>
+  </main>
+
+  <footer>
+    &copy; 2025 MAC TECH. All rights reserved.
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const darkToggle = document.getElementById('dark-toggle');
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        localStorage.removeItem('darkMode');
+      }
+    });
+
+    // Load saved dark mode preference
+    if(localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark');
+    }
+  </script>
+</body>
+</html>

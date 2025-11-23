@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAC TECH | Contact</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset and base styles (matching your Home page) */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background-color: #faf9f6;
+      color: #2c2c2c;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark {
+      background-color: #1a1a1a;
+      color: #ddd;
+    }
+
+    a {
+      color: #2a5db0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover,
+    a:focus {
+      color: #173d75;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Nav bar styles */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.5rem;
+      border-bottom: 2px solid #ddd;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+
+    body.dark .nav-container {
+      background: #222;
+      border-color: #444;
+    }
+
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #2a5db0;
+      user-select: none;
+      cursor: default;
+    }
+
+    body.dark .logo {
+      color: #7aa8db;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+    }
+
+    .nav-links a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      user-select: none;
+    }
+
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: #2a5db0;
+      color: white;
+      outline: none;
+      text-decoration: none;
+    }
+
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    #dark-toggle {
+      border: 2px solid #2a5db0;
+      background: none;
+      color: #2a5db0;
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+
+    #dark-toggle:hover,
+    #dark-toggle:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+    }
+
+    body.dark #dark-toggle {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+
+    body.dark #dark-toggle:hover,
+    body.dark #dark-toggle:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Main container */
+    main {
+      max-width: 900px;
+      margin: 3rem auto 4rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      user-select: none;
+    }
+
+    /* Page header */
+    .page-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #1a237e;
+      text-align: center;
+      user-select: text;
+    }
+
+    body.dark .page-header {
+      color: #d3d9ff;
+    }
+
+    /* Intro text */
+    .intro-text {
+      max-width: 600px;
+      margin: 0 auto 3rem;
+      font-size: 1.2rem;
+      font-weight: 500;
+      color: #303f9f;
+      text-align: center;
+    }
+
+    body.dark .intro-text {
+      color: #c5cee6;
+    }
+
+    /* Contact Grid */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+
+    @media (max-width: 720px) {
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Contact Info Panel */
+    .contact-info {
+      background: #fff;
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 8px 18px rgba(42, 93, 176, 0.15);
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    .contact-info:hover,
+    .contact-info:focus-within {
+      box-shadow: 0 12px 30px rgba(42, 93, 176, 0.3);
+      outline: none;
+    }
+
+    body.dark .contact-info {
+      background: #222;
+      box-shadow: 0 8px 18px rgba(122, 168, 219, 0.3);
+    }
+
+    .contact-info h3 {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      margin-bottom: 1.2rem;
+      color: #1a237e;
+    }
+
+    body.dark .contact-info h3 {
+      color: #d3d9ff;
+    }
+
+    .contact-info p,
+    .contact-info a {
+      font-size: 1rem;
+      font-weight: 500;
+      color: #444;
+      margin-bottom: 0.8rem;
+      user-select: text;
+      display: inline-block;
+      word-break: break-word;
+    }
+
+    body.dark .contact-info p,
+    body.dark .contact-info a {
+      color: #c5cee6;
+    }
+
+    .contact-info a:hover,
+    .contact-info a:focus {
+      color: #2a5db0;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Contact form styling */
+    form {
+      background: #fff;
+      padding: 2.5rem 2rem;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(42, 93, 176, 0.15);
+      user-select: none;
+      transition: box-shadow 0.3s ease;
+    }
+
+    form:hover,
+    form:focus-within {
+      box-shadow: 0 12px 30px rgba(42, 93, 176, 0.3);
+      outline: none;
+    }
+
+    body.dark form {
+      background: #222;
+      box-shadow: 0 8px 18px rgba(122, 168, 219, 0.3);
+    }
+
+    form label {
+      display: block;
+      margin-bottom: 0.35rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: #1a237e;
+      user-select: text;
+    }
+
+    body.dark form label {
+      color: #d3d9ff;
+    }
+
+    form input[type='text'],
+    form input[type='email'],
+    form textarea {
+      width: 100%;
+      padding: 0.75rem 1rem;
+      margin-bottom: 1.2rem;
+      border: 2px solid #ccc;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-family: 'Montserrat', sans-serif;
+      resize: vertical;
+      transition: border-color 0.3s ease;
+      color: #2c2c2c;
+      background: #faf9f6;
+      user-select: text;
+    }
+
+    body.dark form input[type='text'],
+    body.dark form input[type='email'],
+    body.dark form textarea {
+      background: #1a1a1a;
+      border-color: #555;
+      color: #ddd;
+    }
+
+    form input[type='text']:focus,
+    form input[type='email']:focus,
+    form textarea:focus {
+      border-color: #2a5db0;
+      outline: none;
+      box-shadow: 0 0 8px rgba(42, 93, 176, 0.5);
+    }
+
+    body.dark form input[type='text']:focus,
+    body.dark form input[type='email']:focus,
+    body.dark form textarea:focus {
+      border-color: #7aa8db;
+      box-shadow: 0 0 12px rgba(122, 168, 219, 0.7);
+    }
+
+    form textarea {
+      min-height: 140px;
+      font-family: 'Montserrat', sans-serif;
+    }
+
+    /* Error message style */
+    .error-message {
+      color: #d32f2f;
+      font-size: 0.9rem;
+      margin-top: -1rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+      user-select: text;
+    }
+
+    /* Submit button */
+    .btn-primary {
+      display: inline-block;
+      background-color: #2a5db0;
+      color: white;
+      font-weight: 600;
+      padding: 0.8rem 2.2rem;
+      border-radius: 30px;
+      font-size: 1.1rem;
+      text-transform: uppercase;
+      box-shadow: 0 6px 12px rgba(42, 93, 176, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      user-select: none;
+      cursor: pointer;
+      border: none;
+      user-select: none;
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus {
+      background-color: #1b3e7a;
+      box-shadow: 0 8px 16px rgba(27, 62, 122, 0.6);
+      outline: none;
+    }
+
+    body.dark .btn-primary {
+      background-color: #7aa8db;
+      box-shadow: 0 6px 12px rgba(122, 168, 219, 0.6);
+    }
+    body.dark .btn-primary:hover,
+    body.dark .btn-primary:focus {
+      background-color: #4f76b6;
+      box-shadow: 0 8px 16px rgba(79, 118, 182, 0.9);
+    }
+
+    /* Map section */
+    .map-container {
+      margin-top: 3rem;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 10px 20px rgba(42, 93, 176, 0.25);
+      height: 300px;
+      user-select: none;
+    }
+
+    body.dark .map-container {
+      box-shadow: 0 10px 20px rgba(122, 168, 219, 0.4);
+    }
+
+    /* Social Links */
+    .social-links {
+      margin-top: 3rem;
+      text-align: center;
+      user-select: none;
+    }
+
+    .social-links a {
+      margin: 0 0.8rem;
+      color: #2a5db0;
+      font-size: 1.8rem;
+      transition: color 0.3s ease;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .social-links a:hover,
+    .social-links a:focus {
+      color: #173d75;
+      outline: none;
+    }
+
+    body.dark .social-links a {
+      color: #7aa8db;
+    }
+    body.dark .social-links a:hover,
+    body.dark .social-links a:focus {
+      color: #4f76b6;
+    }
+.contact-info {
+  transition: box-shadow 0.35s ease, transform 0.35s ease;
+  will-change: box-shadow, transform;
+  cursor: pointer; /* optional - to show pointer on hover */
+}
+
+.contact-info:hover,
+.contact-info:focus-within {
+  box-shadow: 0 20px 40px rgba(42, 93, 176, 0.4);
+  transform: translateY(-8px) scale(1.03);
+  outline: none;
+}
+
+
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .page-header {
+        font-size: 2rem;
+      }
+      .intro-text {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-container" role="navigation" aria-label="Primary navigation">
+      <div class="logo">MAC TECH</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="article.html">Articles</a></li>
+        <li><a href="contact.html" class="active" aria-current="page">Contact</a></li>
+      </ul>
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-header">Get in Touch</h1>
+    <p class="intro-text">
+      Whether you have questions, want to collaborate, or just want to say hello, fill out the form or use the contact info below. I look forward to connecting!
+    </p>
+
+    <div class="contact-grid">
+      <!-- Contact info panel -->
+      <section class="contact-info" tabindex="0" aria-label="Contact Information">
+        <h3>Contact Information</h3>
+        <p><strong>Phone:</strong> <a href="tel:+1234567890" aria-label="Phone number">+237 671131705</a></p>
+        <p><strong>Email:</strong> <a href="mailto:contact@mac-tech.com" aria-label="Email address">sohmacrollins@gmail.com</a></p>
+        <p><strong>Address:</strong> 4 Etage, Douala Cameroon , CA 94000</p>
+        <p><strong>Office Hours:</strong> Mon - Fri, 9:00 AM - 5:00 PM</p>
+      </section>
+
+      <!-- Contact form -->
+      <section aria-label="Contact Form">
+  <form
+    id="contact-form"
+    action="https://formspree.io/f/xvgqlnqz"
+    method="POST"
+    novalidate
+  >
+    <label for="name">Full Name *</label>
+    <input
+      type="text"
+      id="name"
+      name="name"
+      placeholder="Your full name"
+      required
+      aria-required="true"
+      aria-describedby="name-error"
+    />
+    <div id="name-error" class="error-message" aria-live="polite"></div>
+
+    <label for="email">Email Address *</label>
+    <input
+      type="email"
+      id="email"
+      name="_replyto"
+      placeholder="you@example.com"
+      required
+      aria-required="true"
+      aria-describedby="email-error"
+    />
+    <div id="email-error" class="error-message" aria-live="polite"></div>
+
+    <label for="message">Message *</label>
+    <textarea
+      id="message"
+      name="message"
+      placeholder="Write your message here..."
+      required
+      aria-required="true"
+      aria-describedby="message-error"
+    ></textarea>
+    <div id="message-error" class="error-message" aria-live="polite"></div>
+
+    <button
+      type="submit"
+      class="btn-primary"
+      aria-label="Submit Contact Form"
+    >
+      Send Message
+    </button>
+  </form>
+</section>
+
+    </div>
+
+    <!-- Map placeholder -->
+    <div class="map-container" aria-label="Office Location Map">
+      <!-- Replace the iframe src with your actual map embed link -->
+      <iframe
+        src="https://maps.google.com/maps?q=123%20Tech%20Lane%2C%20Innovation%20City&t=&z=13&ie=UTF8&iwloc=&output=embed"
+        width="100%"
+        height="100%"
+        style="border:0;"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        title="MAC TECH office location map"
+      ></iframe>
+    </div>
+
+    <!-- Social links -->
+    <div class="social-links" aria-label="Social Media Links">
+      <a href="https://github.com/mac-tech" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          width="28"
+          height="28"
+          aria-hidden="true"
+        >
+          <title>GitHub</title>
+          <path
+            d="M12 0.296c-6.627 0-12 5.373-12 12 0 5.302 3.438 9.8 8.205 11.387 0.6 0.111 0.82-0.261 0.82-0.577 0-0.285-0.011-1.04-0.017-2.04-3.338 0.726-4.042-1.61-4.042-1.61-0.546-1.385-1.333-1.754-1.333-1.754-1.089-0.745 0.083-0.729 0.083-0.729 1.205 0.084 1.839 1.238 1.839 1.238 1.07 1.834 2.807 1.304 3.492 0.997 0.108-0.775 0.419-1.305 0            .547 0-0.813-0.448-1.305-0.813-1.605-3.338-1.202-4.042-4.809-4.042-4.809-0.546-1.385-1.333-1.754-1.333-1.754-1.089-0.745 0.083-0.729 0.083-0.729 1.205 0.084 1.839 1.238 1.839 1.238 1.07 1.834 2.807 1.304 3.492 0.997 0.108-0.775 0.419-1.305 0.762-1.605-2.665-0.303-5.466-1.333-5.466-5.931 0-1.311 0.469-2.381 1.236-3.221-0.124-0.303-0.536-1.523 0.117-3.176 0 0 1.008-0.322 3.301 1.23 0.957-0.266 1.983-0.399 3.003-0.404 1.02 0.005 2.047 0.138 3.006 0.404 2.291-1.553 3.297-1.23 3.297-1.23 0.655 1.653 0.243 2.873 0.12 3.176 0.77 0.84 1.235 1.91 1.235 3.221 0 4.609-2.807 5.625-5.479 5.921 0.43 0.371 0.815 1.102 0.815 2.222 0 1.606-0.015 2.898-0.015 3.293 0 0.319 0.216 0.694 0.825 0.576 4.765-1.589 8.199-6.087 8.199-11.386 0-6.627-5.373-12-12-12z"
+          />
+        </svg>
+      </a>
+      <a href="https://linkedin.com/in/mac-tech" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          width="28"
+          height="28"
+          aria-hidden="true"
+        >
+          <title>LinkedIn</title>
+          <path
+            d="M20.447 20.452h-3.554v-5.569c0-1.328-0.024-3.039-1.851-3.039-1.853 0-2.135 1.445-2.135 2.939v5.669h-3.554v-11.5h3.414v1.571h0.049c0.476-0.9 1.637-1.849 3.369-1.849 3.604 0 4.271 2.373 4.271 5.459v6.319zM5.337 8.433c-1.144 0-2.07-0.927-2.07-2.07 0-1.143 0.926-2.07 2.07-2.07 1.143 0 2.07 0.927 2.07 2.07 0 1.143-0.927 2.07-2.07 2.07zM6.813 20.452h-2.952v-11.5h2.952v11.5zM22.225 0h-20.451c-0.976 0-1.774 0.797-1.774 1.774v20.451c0 0.977 0.798 1.775 1.774 1.775h20.451c0.977 0 1.775-0.798 1.775-1.775v-20.451c0-0.977-0.798-1.774-1.775-1.774z"
+          />
+        </svg>
+      </a>
+      <a href="https://twitter.com/mac-tech" target="_blank" rel="noopener noreferrer" aria-label="Twitter">
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          role="img"
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          width="28"
+          height="28"
+          aria-hidden="true"
+        >
+          <title>Twitter</title>
+          <path
+            d="M23.954 4.569c-0.885 0.393-1.83 0.656-2.825 0.775 1.014-0.609 1.794-1.574 2.163-2.723-0.951 0.564-2.005 0.974-3.127 1.195-0.897-0.957-2.178-1.555-3.594-1.555-2.72 0-4.924 2.203-4.924 4.924 0 0.386 0.045 0.762 0.127 1.124-4.092-0.205-7.719-2.165-10.148-5.144-0.424 0.726-0.666 1.562-0.666 2.457 0 1.695 0.863 3.192 2.173 4.073-0.802-0.025-1.557-0.246-2.218-0.615v0.062c0 2.37 1.688 4.348 3.932 4.794-0.411 0.112-0.843 0.172-1.287 0.172-0.316 0-0.624-0.03-0.927-0.086 0.624 1.951 2.433 3.374 4.576 3.413-1.675 1.311-3.787 2.092-6.081 2.092-0.395 0-0.785-0.023-1.17-0.068 2.168 1.391 4.742 2.204 7.507 2.204 9.006 0 13.925-7.456 13.925-13.925 0-0.212-0.004-0.423-0.015-0.633 0.956-0.689 1.786-1.56 2.444-2.549z"
+          />
+        </svg>
+      </a>
+    </div>
+  </main>
+
+  <script>
+    // Dark mode toggle script
+    const toggleButton = document.getElementById('dark-toggle');
+
+    // Load saved theme from localStorage or default to light
+    function loadTheme() {
+      const darkModeOn = localStorage.getItem('darkMode') === 'true';
+      if (darkModeOn) {
+        document.body.classList.add('dark');
+        toggleButton.textContent = 'Light Mode';
+      } else {
+        document.body.classList.remove('dark');
+        toggleButton.textContent = 'Dark Mode';
+      }
+    }
+
+    // Toggle theme and save preference
+    toggleButton.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', isDark);
+      toggleButton.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+
+    loadTheme();
+
+    // Form validation logic
+    const form = document.getElementById('contact-form');
+
+    form.addEventListener('submit', (event) => {
+      event.preventDefault();
+
+      // Clear previous errors
+      document.getElementById('name-error').textContent = '';
+      document.getElementById('email-error').textContent = '';
+      document.getElementById('message-error').textContent = '';
+
+      let isValid = true;
+
+      const name = form.name.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+
+      if (name.length < 2) {
+        document.getElementById('name-error').textContent = 'Please enter your full name (at least 2 characters).';
+        isValid = false;
+      }
+
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        document.getElementById('email-error').textContent = 'Please enter a valid email address.';
+        isValid = false;
+      }
+
+      if (message.length < 10) {
+        document.getElementById('message-error').textContent = 'Please enter a message with at least 10 characters.';
+        isValid = false;
+      }
+
+      if (isValid) {
+        alert('Thank you for your message! I will get back to you shortly.');
+        form.reset();
+      }
+    });
+  </script>
+</body>
+</html>
+

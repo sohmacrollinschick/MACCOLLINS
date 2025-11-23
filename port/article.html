@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAC TECH | Articles</title>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset & base */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: 'Georgia', serif;
+      background-color: #faf9f6;
+      color: #2c2c2c;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+    }
+    body.dark {
+      background-color: #1a1a1a;
+      color: #ddd;
+    }
+    a {
+      color: #2a5db0; text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #173d75; text-decoration: underline; outline: none;
+    }
+    header {
+      background: #fff;
+      border-bottom: 2px solid #ddd;
+      position: sticky; top: 0; z-index: 100;
+      user-select: none;
+    }
+    body.dark header {
+      background: #222; border-color: #444;
+    }
+    .nav-container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1.5rem 1.5rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem; font-weight: bold;
+      color: #2a5db0; user-select: none; cursor: default;
+      
+    }
+    body.dark .logo { color: #7aa8db; }
+    .nav-links {
+      list-style: none; display: flex; gap: 1.6rem;
+      margin: 0; padding: 0;
+    }
+    .nav-links a {
+      font-weight: 600; font-size: 1.1rem;
+      padding: 0.3rem 0.6rem; border-radius: 4px;
+      user-select: none;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: #2a5db0; color: white; outline: none; text-decoration: none;
+    }
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      background-color: #7aa8db; color: #1a1a1a;
+    }
+    #dark-toggle {
+      border: 2px solid #2a5db0;
+      background: none;
+      color: #2a5db0;
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #dark-toggle:hover,
+    #dark-toggle:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+    }
+    body.dark #dark-toggle {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark #dark-toggle:hover,
+    body.dark #dark-toggle:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+    main {
+      max-width: 900px;
+      margin: 3rem auto 3rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      user-select: none;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      margin-bottom: 2rem;
+      color: #1a237e;
+      user-select: text;
+    }
+    body.dark h1 { color: #d3d9ff; }
+
+    /* Search Bar */
+    .search-container {
+      margin-bottom: 2rem;
+      text-align: center;
+    }
+    #search-input {
+      width: 100%;
+      max-width: 400px;
+      padding: 0.6rem 1rem;
+      font-size: 1rem;
+      border: 2px solid #2a5db0;
+      border-radius: 25px;
+      transition: border-color 0.3s ease;
+    }
+    #search-input:focus {
+      border-color: #173d75;
+      outline: none;
+    }
+    body.dark #search-input {
+      border-color: #7aa8db;
+      background: #222;
+      color: #ddd;
+    }
+    body.dark #search-input:focus {
+      border-color: #4f76b6;
+    }
+
+    /* Articles List */
+    .articles-list {
+      display: flex;
+      flex-direction: column;
+      gap: 2.5rem;
+    }
+    article.article-card {
+      display: flex;
+      flex-direction: row;
+      gap: 1.8rem;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 15px rgba(42, 93, 176, 0.1);
+      padding: 1.6rem;
+      transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+      cursor: pointer;
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    article.article-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+      transition: box-shadow 0.3s ease, transform 0.5s ease, opacity 0.5s ease;
+    }
+    article.article-card:hover,
+    article.article-card:focus-within {
+      box-shadow: 0 15px 30px rgba(42, 93, 176, 0.35);
+      outline: none;
+      transform: translateY(-4px) scale(1.02);
+      background-color: #eaf0fb;
+    }
+    body.dark article.article-card:hover,
+    body.dark article.article-card:focus-within {
+      background-color: #2a3b5c;
+      box-shadow: 0 15px 30px rgba(122, 168, 219, 0.6);
+    }
+    body.dark article.article-card {
+      background: #222;
+      box-shadow: 0 6px 15px rgba(122, 168, 219, 0.2);
+    }
+
+    .article-image {
+      flex-shrink: 0;
+      width: 180px;
+      height: 110px;
+      border-radius: 10px;
+      object-fit: cover;
+      box-shadow: 0 6px 15px rgba(42, 93, 176, 0.15);
+      transition: box-shadow 0.3s ease;
+    }
+    body.dark .article-image {
+      box-shadow: 0 6px 15px rgba(122, 168, 219, 0.3);
+    }
+
+    .article-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex-grow: 1;
+    }
+    .article-content h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      margin: 0 0 0.5rem 0;
+      color: #1a237e;
+      user-select: text;
+    }
+    body.dark .article-content h2 {
+      color: #d3d9ff;
+    }
+    .article-content p.excerpt {
+      font-weight: 500;
+      font-size: 1rem;
+      color: #444;
+      margin: 0 0 1rem 0;
+      line-height: 1.4;
+    }
+    body.dark .article-content p.excerpt {
+      color: #c5cee6;
+    }
+    .article-meta {
+      font-size: 0.85rem;
+      color: #666;
+      font-style: italic;
+      user-select: text;
+      margin-bottom: 0.6rem;
+    }
+    body.dark .article-meta {
+      color: #aaa;
+    }
+    .read-more {
+      align-self: flex-start;
+      background-color: #2a5db0;
+      color: white;
+      font-weight: 600;
+      padding: 0.5rem 1.4rem;
+      border-radius: 30px;
+      font-size: 1rem;
+      text-transform: uppercase;
+      box-shadow: 0 6px 12px rgba(42, 93, 176, 0.4);
+      transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+      user-select: none;
+      cursor: pointer;
+    }
+    .read-more:hover,
+    .read-more:focus {
+      background-color: #1b3e7a;
+      box-shadow: 0 8px 16px rgba(27, 62, 122, 0.6);
+      outline: none;
+    }
+    body.dark .read-more {
+      background-color: #7aa8db;
+      box-shadow: 0 6px 12px rgba(122, 168, 219, 0.6);
+    }
+    body.dark .read-more:hover,
+    body.dark .read-more:focus {
+      background-color: #4f76b6;
+      box-shadow: 0 8px 16px rgba(79, 118, 182, 0.9);
+    }
+
+    /* Pagination */
+    .pagination {
+      margin-top: 3rem;
+      display: flex;
+      justify-content: center;
+      gap: 1rem;
+      user-select: none;
+    }
+    .pagination button {
+      background: #fff;
+      border: 2px solid #2a5db0;
+      color: #2a5db0;
+      font-weight: 600;
+      padding: 0.5rem 1rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+      position: relative;
+      overflow: hidden;
+    }
+    .pagination button::before {
+      content: '';
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 0; height: 0;
+      background: #2a5db0;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.3s ease, height 0.3s ease;
+      z-index: 0;
+      opacity: 0.2;
+    }
+    .pagination button:hover::before,
+    .pagination button:focus::before {
+      width: 150%; height: 150%;
+    }
+    .pagination button:hover,
+    .pagination button:focus {
+      color: white;
+      outline: none;
+      z-index: 1;
+    }
+    body.dark .pagination button {
+      background: #222;
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark .pagination button:hover,
+    body.dark .pagination button:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Responsive */
+    @media (max-width: 720px) {
+      article.article-card {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      .article-image {
+        width: 100%;
+        height: 200px;
+        border-radius: 12px;
+      }
+    }
+    @media (max-width: 400px) {
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-container" role="navigation" aria-label="Primary navigation">
+      <div class="logo">MAC TECH</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="article.html" class="active" aria-current="page">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1>Latest Articles</h1>
+
+    <div class="search-container">
+      <input type="search" id="search-input" placeholder="Search articles..." aria-label="Search articles" />
+    </div>
+
+    <section class="articles-list" aria-label="List of articles" id="articles-list">
+      <!-- Articles will be rendered here dynamically -->
+    </section>
+
+    <nav class="pagination" aria-label="Articles pagination">
+      <button id="prev-btn" aria-label="Previous page" disabled>&lt; Prev</button>
+      <button id="page-1" aria-label="Page 1" aria-current="page" disabled>1</button>
+      <button id="page-2" aria-label="Page 2">2</button>
+      <button id="page-3" aria-label="Page 3">3</button>
+      <button id="next-btn" aria-label="Next page">Next &gt;</button>
+    </nav>
+  </main>
+
+  <footer>
+    &copy; 2025 MAC TECH. All rights reserved.
+  </footer>
+
+  <script>
+    // Dark mode toggle
+    const darkToggle = document.getElementById('dark-toggle');
+    darkToggle.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if(document.body.classList.contains('dark')) {
+        localStorage.setItem('darkMode', 'enabled');
+      } else {
+        localStorage.removeItem('darkMode');
+      }
+    });
+    if(localStorage.getItem('darkMode') === 'enabled') {
+      document.body.classList.add('dark');
+    }
+
+    // Articles data
+    const articles = [
+      {
+        id: 1,
+        title: "Understanding Modern JavaScript Frameworks",
+        excerpt: "Dive deep into the world of modern JavaScript frameworks like React, Vue, and Angular...",
+        date: "August 10, 2025",
+        img: "https://images.unsplash.com/photo-1590608897129-79e14a6d660b?auto=format&fit=crop&w=400&q=80",
+        url: "article1.html"
+      },
+      {
+        id: 2,
+        title: "Designing Elegant User Interfaces",
+        excerpt: "Explore key principles and tools for crafting clean and user-friendly interfaces...",
+        date: "July 22, 2025",
+        img: "https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=400&q=80",
+        url: "article2.html"
+      },
+      {
+        id: 3,
+        title: "Boosting Performance in Web Apps",
+        excerpt: "Learn techniques and best practices to optimize your web application's speed and responsiveness...",
+        date: "June 30, 2025",
+        img: "https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=80",
+        url: "article3.html"
+      },
+      {
+        id: 4,
+        title: "African Tech Innovations Shaping the Future",
+        excerpt: "Discover how startups and innovators across Africa are transforming technology landscapes...",
+        date: "August 1, 2025",
+        img: "https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=400&q=80",
+        url: "article4.html"
+      },
+      {
+        id: 5,
+        title: "Building Mobile Apps with React Native in Africa",
+        excerpt: "A comprehensive guide to creating performant mobile apps tailored for African markets...",
+        date: "July 15, 2025",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=400&q=80",
+        url: "article5.html"
+      },
+      {
+        id: 6,
+        title: "The Rise of E-Commerce Platforms in Africa",
+        excerpt: "Exploring the surge of online marketplaces and their impact on African economies...",
+        date: "June 20, 2025",
+        img: "https://images.unsplash.com/photo-1486308510493-cbdb2dfd74f7?auto=format&fit=crop&w=400&q=80",
+        url: "article6.html"
+      },
+      // Add more articles here if you want
+    ];
+
+    // Pagination & Filtering Setup
+    const articlesPerPage = 3;
+    let currentPage = 1;
+    const totalPages = Math.ceil(articles.length / articlesPerPage);
+
+    const articlesList = document.getElementById('articles-list');
+    const searchInput = document.getElementById('search-input');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    const pageButtons = [document.getElementById('page-1'), document.getElementById('page-2'), document.getElementById('page-3')];
+
+    function renderArticles(page = 1, filter = '') {
+      articlesList.innerHTML = '';
+
+      // Filter articles by title/excerpt
+      const filteredArticles = articles.filter(article => {
+        const searchLower = filter.toLowerCase();
+        return (
+          article.title.toLowerCase().includes(searchLower) ||
+          article.excerpt.toLowerCase().includes(searchLower)
+        );
+      });
+
+      const filteredTotalPages = Math.ceil(filteredArticles.length / articlesPerPage);
+      if (page > filteredTotalPages) page = filteredTotalPages || 1;
+      currentPage = page;
+
+      const startIndex = (page - 1) * articlesPerPage;
+      const paginatedArticles = filteredArticles.slice(startIndex, startIndex + articlesPerPage);
+
+      if (paginatedArticles.length === 0) {
+        articlesList.innerHTML = '<p>No articles found matching your search.</p>';
+        updatePagination(filteredTotalPages);
+        return;
+      }
+
+      paginatedArticles.forEach(article => {
+        const articleEl = document.createElement('article');
+        articleEl.className = 'article-card';
+        articleEl.tabIndex = 0;
+        articleEl.innerHTML = `
+          <img src="${article.img}" alt="${article.title} image" class="article-image" loading="lazy" />
+          <div class="article-content">
+            <h2>${article.title}</h2>
+            <p class="excerpt">${article.excerpt}</p>
+            <div class="article-meta">Published on ${article.date}</div>
+            <a href="${article.url}" class="read-more" aria-label="Read full article: ${article.title}">Read More</a>
+          </div>
+        `;
+        // Clicking the card navigates to article page
+        articleEl.addEventListener('click', () => {
+          window.location.href = article.url;
+        });
+        // Keyboard enter key to navigate
+        articleEl.addEventListener('keydown', e => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            window.location.href = article.url;
+          }
+        });
+        articlesList.appendChild(articleEl);
+
+        // Delay animation for each card
+        setTimeout(() => {
+          articleEl.classList.add('visible');
+        }, 100);
+      });
+
+      updatePagination(filteredTotalPages);
+    }
+
+    function updatePagination(filteredTotalPages) {
+      // Disable prev/next buttons when on first/last page or no articles
+      prevBtn.disabled = currentPage === 1;
+      nextBtn.disabled = currentPage === filteredTotalPages || filteredTotalPages === 0;
+
+      // Update page buttons text and aria-current
+      for (let i = 0; i < pageButtons.length; i++) {
+        const pageNum = i + 1;
+        const btn = pageButtons[i];
+        btn.textContent = pageNum;
+        btn.disabled = false;
+        btn.removeAttribute('aria-current');
+        if (pageNum > filteredTotalPages) {
+          btn.style.display = 'none';
+          btn.disabled = true;
+        } else {
+          btn.style.display = 'inline-block';
+        }
+        if (pageNum === currentPage) {
+          btn.disabled = true;
+          btn.setAttribute('aria-current', 'page');
+        }
+      }
+    }
+
+    // Pagination button events
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 1) renderArticles(currentPage - 1, searchInput.value);
+    });
+    nextBtn.addEventListener('click', () => {
+      renderArticles(currentPage + 1, searchInput.value);
+    });
+    pageButtons.forEach((btn, idx) => {
+      btn.addEventListener('click', () => {
+        renderArticles(idx + 1, searchInput.value);
+      });
+    });
+
+    // Search input event
+    searchInput.addEventListener('input', e => {
+      renderArticles(1, e.target.value);
+    });
+
+    // Initial render
+    renderArticles();
+
+  </script>
+</body>
+</html>

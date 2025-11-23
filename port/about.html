@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAC TECH | About</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Base & Reset */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Georgia', serif;
+      background-color: #faf9f6;
+      color: #2c2c2c;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    body.dark {
+      background-color: #1a1a1a;
+      color: #ddd;
+    }
+    a {
+      color: #2a5db0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover, a:focus {
+      color: #173d75;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Navigation */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.5rem;
+      border-bottom: 2px solid #ddd;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+    body.dark .nav-container {
+      background: #222;
+      border-color: #444;
+    }
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #2a5db0;
+      user-select: none;
+      cursor: default;
+    }
+    body.dark .logo {
+      color: #7aa8db;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: #2a5db0;
+      color: white;
+      outline: none;
+      text-decoration: none;
+    }
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+    #dark-toggle {
+      border: 2px solid #2a5db0;
+      background: none;
+      color: #2a5db0;
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #dark-toggle:hover,
+    #dark-toggle:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+    }
+    body.dark #dark-toggle {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark #dark-toggle:hover,
+    body.dark #dark-toggle:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Main content */
+    main {
+      max-width: 900px;
+      margin: 3rem auto 4rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      user-select: none;
+    }
+    .page-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      color: #1a237e;
+      text-align: center;
+      user-select: text;
+    }
+    body.dark .page-header {
+      color: #d3d9ff;
+    }
+    .intro-text {
+      max-width: 700px;
+      margin: 0 auto 3rem;
+      font-size: 1.25rem;
+      font-weight: 500;
+      color: #303f9f;
+      text-align: center;
+    }
+    body.dark .intro-text {
+      color: #c5cee6;
+    }
+
+    /* About content */
+    .about-content {
+      font-size: 1.1rem;
+      max-width: 720px;
+      margin: 0 auto;
+      color: #444;
+      user-select: text;
+    }
+    body.dark .about-content {
+      color: #bbb;
+    }
+    .about-content p {
+      margin-bottom: 1.5rem;
+    }
+    .about-highlight {
+      font-weight: 700;
+      color: #2a5db0;
+    }
+    body.dark .about-highlight {
+      color: #7aa8db;
+    }
+
+    /* Skills section */
+    .skills-section {
+      margin-top: 3rem;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .skills-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #1a237e;
+      user-select: text;
+    }
+    body.dark .skills-section h2 {
+      color: #d3d9ff;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .skill-item {
+      background-color: #2a5db0;
+      color: white;
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      user-select: none;
+      box-shadow: 0 4px 8px rgba(42, 93, 176, 0.3);
+      transition: background-color 0.3s ease;
+    }
+    .skill-item:hover {
+      background-color: #1b3e7a;
+      cursor: default;
+    }
+    body.dark .skill-item {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+      box-shadow: 0 4px 8px rgba(122, 168, 219, 0.5);
+    }
+    body.dark .skill-item:hover {
+      background-color: #4f76b6;
+    }
+
+    .skill-item {
+  background-color: #2a5db0;
+  color: white;
+  padding: 0.4rem 1rem;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  user-select: none;
+  box-shadow: 0 4px 8px rgba(42, 93, 176, 0.3);
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.skill-item:hover,
+.skill-item:focus {
+  background-color: #1b3e7a;
+  box-shadow: 0 8px 16px rgba(42, 93, 176, 0.5);
+  transform: translateY(-3px) scale(1.05);
+  cursor: default;
+  outline: none;
+}
+
+body.dark .skill-item {
+  background-color: #7aa8db;
+  color: #1a1a1a;
+  box-shadow: 0 4px 8px rgba(122, 168, 219, 0.5);
+}
+
+body.dark .skill-item:hover,
+body.dark .skill-item:focus {
+  background-color: #4f76b6;
+  box-shadow: 0 8px 16px rgba(122, 168, 219, 0.8);
+  transform: translateY(-3px) scale(1.05);
+  cursor: default;
+  outline: none;
+}
+
+
+    /* Responsive */
+    @media (max-width: 600px) {
+      .page-header {
+        font-size: 2rem;
+      }
+      .intro-text {
+        font-size: 1.1rem;
+      }
+      .skills-list {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-container" role="navigation" aria-label="Primary navigation">
+      <div class="logo">MAC TECH</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html" class="active" aria-current="page">About</a></li>
+        <li><a href="project.html">Projects</a></li>
+        <li><a href="article.html">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-header">About MAC TECH</h1>
+    <p class="intro-text">
+      Passionate software engineer with a knack for building practical and innovative web applications that solve real-world problems.
+    </p>
+
+    <section class="about-content" tabindex="0" aria-label="About MAC TECH">
+      <p>
+        Hello! I'm <span class="about-highlight">MAC TECH</span>, a software engineer dedicated to crafting clean, efficient, and user-friendly applications. With experience in front-end and back-end technologies, I strive to deliver seamless digital experiences.
+      </p>
+      <p>
+        My projects range from e-learning platforms like <a href="projects.html#learnlink" aria-label="LearnLink project details">LearnLink</a> to comprehensive healthcare solutions such as the <a href="projects.html#hospital-management" aria-label="Hospital Management project details">Hospital Management System</a>. I believe in technology's power to improve lives and I love turning ideas into reality.
+      </p>
+      <p>
+        When I'm not coding, I enjoy learning new technologies, contributing to open-source projects, and sharing knowledge through articles and tutorials.
+      </p>
+    </section>
+
+    <section class="skills-section" aria-label="Skills">
+      <h2>Technical Skills</h2>
+      <div class="skills-list" role="list">
+        <span class="skill-item" role="listitem">JavaScript (ES6+)</span>
+        <span class="skill-item" role="listitem">React.js</span>
+        <span class="skill-item" role="listitem">Node.js</span>
+        <span class="skill-item" role="listitem">Express.js</span>
+        <span class="skill-item" role="listitem">Tailwind CSS</span>
+        <span class="skill-item" role="listitem">Supabase</span>
+        <span class="skill-item" role="listitem">PostgreSQL</span>
+        <span class="skill-item" role="listitem">REST APIs</span>
+        <span class="skill-item" role="listitem">Git & GitHub</span>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const toggleBtn = document.getElementById('dark-toggle');
+    toggleBtn.addEventListener('click', () => {
+      document.body.classList.toggle('dark');
+      if(document.body.classList.contains('dark')) {
+        toggleBtn.textContent = 'Light Mode';
+      } else {
+        toggleBtn.textContent = 'Dark Mode';
+      }
+    });
+  </script>
+</body>
+</html>

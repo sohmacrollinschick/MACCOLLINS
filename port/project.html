@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MAC TECH | Projects</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    /* Reset and base styles */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Georgia', serif;
+      background-color: #faf9f6;
+      color: #2c2c2c;
+      transition: background-color 0.4s ease, color 0.4s ease;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    body.dark {
+      background-color: #1a1a1a;
+      color: #ddd;
+    }
+
+    a {
+      color: #2a5db0;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+    a:hover,
+    a:focus {
+      color: #173d75;
+      text-decoration: underline;
+      outline: none;
+    }
+
+    /* Nav bar styles */
+    .nav-container {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 1.5rem;
+      border-bottom: 2px solid #ddd;
+      background: #fff;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      user-select: none;
+    }
+    body.dark .nav-container {
+      background: #222;
+      border-color: #444;
+    }
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #2a5db0;
+      user-select: none;
+      cursor: default;
+    }
+    body.dark .logo {
+      color: #7aa8db;
+    }
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 1.6rem;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      font-weight: 600;
+      font-size: 1.1rem;
+      padding: 0.3rem 0.6rem;
+      border-radius: 4px;
+      user-select: none;
+    }
+    .nav-links a.active,
+    .nav-links a:hover,
+    .nav-links a:focus {
+      background-color: #2a5db0;
+      color: white;
+      outline: none;
+      text-decoration: none;
+    }
+    body.dark .nav-links a.active,
+    body.dark .nav-links a:hover,
+    body.dark .nav-links a:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+    #dark-toggle {
+      border: 2px solid #2a5db0;
+      background: none;
+      color: #2a5db0;
+      border-radius: 20px;
+      padding: 0.4rem 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      user-select: none;
+    }
+    #dark-toggle:hover,
+    #dark-toggle:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+    }
+    body.dark #dark-toggle {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark #dark-toggle:hover,
+    body.dark #dark-toggle:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+
+    /* Main container */
+    main {
+      max-width: 1000px;
+      margin: 3rem auto 4rem;
+      padding: 0 1.5rem;
+      flex-grow: 1;
+      user-select: none;
+    }
+
+    /* Page header */
+    .page-header {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.8rem;
+      font-weight: 700;
+      margin-bottom: 2rem;
+      color: #1a237e;
+      text-align: center;
+      user-select: text;
+    }
+    body.dark .page-header {
+      color: #d3d9ff;
+    }
+
+    /* Projects grid */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill,minmax(280px,1fr));
+      gap: 2rem;
+    }
+
+    /* Project card */
+    .project-card {
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 8px 18px rgba(42, 93, 176, 0.15);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: box-shadow 0.3s ease;
+      user-select: none;
+    }
+    .project-card:hover,
+    .project-card:focus-within {
+      box-shadow: 0 12px 30px rgba(42, 93, 176, 0.3);
+      outline: none;
+    }
+    body.dark .project-card {
+      background: #222;
+      box-shadow: 0 8px 18px rgba(122, 168, 219, 0.3);
+    }
+
+    .project-image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      object-fit: cover;
+      background: #ccc url('https://via.placeholder.com/400x225?text=Project+Image') center center no-repeat;
+    }
+
+    .project-content {
+      padding: 1.5rem 1.5rem 2rem;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-title {
+      font-family: 'Georgia', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin: 0 0 0.5rem;
+      color: #1a237e;
+      user-select: text;
+    }
+    body.dark .project-title {
+      color: #d3d9ff;
+    }
+
+    .project-description {
+      font-size: 1rem;
+      color: #444;
+      flex-grow: 1;
+      user-select: text;
+      margin-bottom: 1.2rem;
+    }
+    body.dark .project-description {
+      color: #c5cee6;
+    }
+
+    .project-links {
+      margin-top: auto;
+    }
+
+    .project-links a {
+      display: inline-block;
+      margin-right: 1rem;
+      font-weight: 600;
+      font-size: 1rem;
+      color: #2a5db0;
+      border: 2px solid #2a5db0;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      user-select: none;
+    }
+    .project-links a:hover,
+    .project-links a:focus {
+      background-color: #2a5db0;
+      color: #fff;
+      outline: none;
+      text-decoration: none;
+    }
+    body.dark .project-links a {
+      border-color: #7aa8db;
+      color: #7aa8db;
+    }
+    body.dark .project-links a:hover,
+    body.dark .project-links a:focus {
+      background-color: #7aa8db;
+      color: #1a1a1a;
+    }
+    .project-card {
+  background: #fff;
+  border-radius: 14px;
+  box-shadow: 0 8px 18px rgba(42, 93, 176, 0.15);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.3s ease, transform 0.3s ease, background-color 0.3s ease;
+  user-select: none;
+}
+.project-card:hover,
+.project-card:focus-within {
+  box-shadow: 0 15px 30px rgba(42, 93, 176, 0.35);
+  outline: none;
+  transform: translateY(-4px) scale(1.02);
+  background-color: #eaf0fb;
+}
+body.dark .project-card {
+  background: #222;
+  box-shadow: 0 8px 18px rgba(122, 168, 219, 0.3);
+}
+body.dark .project-card:hover,
+body.dark .project-card:focus-within {
+  background-color: #2a3b5c;
+  box-shadow: 0 15px 30px rgba(122, 168, 219, 0.6);
+}
+
+
+    /* Responsive adjustments */
+    @media (max-width: 600px) {
+      .page-header {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav-container" role="navigation" aria-label="Primary navigation">
+      <div class="logo">MAC TECH</div>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="project.html" class="active" aria-current="page">Projects</a></li>
+        <li><a href="article.html">Articles</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+      <button id="dark-toggle" aria-label="Toggle Dark Mode">Dark Mode</button>
+    </nav>
+  </header>
+
+  <main>
+    <h1 class="page-header">My Projects</h1>
+
+    <div class="projects-grid" aria-live="polite">
+      <!-- Project card example -->
+      <article class="project-card" tabindex="0" aria-label="Project: Portfolio Website">
+        <div class="project-image" role="img" aria-label="Screenshot of Portfolio Website"></div>
+        <div class="project-content">
+          <h2 class="project-title">Portfolio Website</h2>
+          <p class="project-description">
+            A personal portfolio website showcasing my projects, skills, and experience, built with HTML, CSS, and JavaScript.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/mac-tech/portfolio" target="_blank" rel="noopener noreferrer" aria-label="View Portfolio Website code on GitHub">GitHub</a>
+            <a href="https://mac-tech.com/portfolio" target="_blank" rel="noopener noreferrer" aria-label="View live Portfolio Website">Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Project: Task Manager App">
+        <div class="project-image" role="img" aria-label="Screenshot of Task Manager App"></div>
+        <div class="project-content">
+          <h2 class="project-title">Task Manager App</h2>
+          <p class="project-description">
+            A React-based task management application with features like adding, editing, and deleting tasks with a clean and responsive UI.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/mac-tech/task-manager" target="_blank" rel="noopener noreferrer" aria-label="View Task Manager App code on GitHub">GitHub</a>
+            <a href="https://mac-tech.com/task-manager" target="_blank" rel="noopener noreferrer" aria-label="View live Task Manager App">Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="project-card" tabindex="0" aria-label="Project: Blog Platform">
+        <div class="project-image" role="img" aria-label="Screenshot of Blog Platform"></div>
+        <div class="project-content">
+          <h2 class="project-title">Blog Platform</h2>
+          <p class="project-description">
+            A full-stack blog platform built with Node.js and Express, featuring user authentication, post creation, and comment functionality.
+          </p>
+          <div class="project-links">
+            <a href="https://github.com/mac-tech/blog-platform" target="_blank" rel="noopener noreferrer" aria-label="View Blog Platform code on GitHub">GitHub</a>
+            <a href="https://mac-tech.com/blog" target="_blank" rel="noopener noreferrer" aria-label="View live Blog Platform">Live Demo</a>
+          </div>
+        </div>
+      </article>
+
+      <!-- Inside the <div class="projects-grid">, add these two project cards -->
+
+<article class="project-card" tabindex="0" aria-label="Project: LearnLink E-Learning Platform">
+  <div class="project-image" role="img" aria-label="Screenshot of LearnLink E-Learning Platform" style="background-image: url('https://via.placeholder.com/400x225?text=LearnLink+Project'); background-size: cover;"></div>
+  <div class="project-content">
+    <h2 class="project-title">LearnLink E-Learning Platform</h2>
+    <p class="project-description">
+      An innovative offline-first e-learning platform designed to deliver seamless educational content with syncing capabilities for low-internet areas.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/mac-tech/learnlink" target="_blank" rel="noopener noreferrer" aria-label="View LearnLink code on GitHub">GitHub</a>
+      <a href="https://mac-tech.com/learnlink" target="_blank" rel="noopener noreferrer" aria-label="View live LearnLink platform">Live Demo</a>
+    </div>
+  </div>
+</article>
+
+<article class="project-card" tabindex="0" aria-label="Project: Hospital Management System">
+  <div class="project-image" role="img" aria-label="Screenshot of Hospital Management System" style="background-image: url('https://via.placeholder.com/400x225?text=Hospital+Management+Project'); background-size: cover;"></div>
+  <div class="project-content">
+    <h2 class="project-title">Hospital Management System</h2>
+    <p class="project-description">
+      A comprehensive hospital management web app combining patient management, virtual queuing, and wellness features to improve healthcare workflows.
+    </p>
+    <div class="project-links">
+      <a href="https://github.com/mac-tech/hospital-management" target="_blank" rel="noopener noreferrer" aria-label="View Hospital Management code on GitHub">GitHub</a>
+      <a href="https://mac-tech.com/hospital" target="_blank" rel="noopener noreferrer" aria-label="View live Hospital Management System">Live Demo</a>
+    </div>
+  </div>
+</article>
+
+
+      <!-- Add more project cards as needed -->
+    </div>
+  </main>
+
+  <script>
+    // Dark mode toggle script
+    const toggleButton = document.getElementById('dark-toggle');
+
+    function loadTheme() {
+      const darkModeOn = localStorage.getItem('darkMode') === 'true';
+      if (darkModeOn) {
+        document.body.classList.add('dark');
+        toggleButton.textContent = 'Light Mode';
+      } else {
+        document.body.classList.remove('dark');
+        toggleButton.textContent = 'Dark Mode';
+      }
+    }
+
+    toggleButton.addEventListener('click', () => {
+      const isDark = document.body.classList.toggle('dark');
+      localStorage.setItem('darkMode', isDark);
+      toggleButton.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+    });
+
+    loadTheme();
+  </script>
+</body>
+</html>
